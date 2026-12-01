@@ -313,6 +313,11 @@ set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION ON
 set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_RETIMING ON
 set_global_assignment -name PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING ON
 set_global_assignment -name FITTER_EFFORT "AUTO FIT"
+# The fitter's seed. Placement decides the 48/96 hold race of
+# core_constraints.sdc: on 1 Dec the default seed placed kaneko_sdram's read
+# data and the tile ROM's line registers 0.12 ns short at the fast 0 C corner,
+# with 150 ps or 300 ps of margin asked for.
+set_global_assignment -name SEED 2
 set_global_assignment -name ROUTER_LCELL_INSERTION_AND_LOGIC_DUPLICATION ON
 
 # Assembler Assignments

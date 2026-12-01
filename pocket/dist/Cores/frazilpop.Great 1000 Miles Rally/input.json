@@ -7,12 +7,12 @@
                 "mappings": [
                     {
                         "id": 0,
-                        "name": "Accelerate (B1)",
+                        "name": "Accelerate",
                         "key": "pad_btn_a"
                     },
                     {
                         "id": 1,
-                        "name": "Brake (B2)",
+                        "name": "Brake",
                         "key": "pad_btn_b"
                     },
                     {
@@ -42,12 +42,12 @@
                 "mappings": [
                     {
                         "id": 0,
-                        "name": "Accelerate (B1)",
+                        "name": "Accelerate",
                         "key": "pad_btn_a"
                     },
                     {
                         "id": 1,
-                        "name": "Brake (B2)",
+                        "name": "Brake",
                         "key": "pad_btn_b"
                     },
                     {

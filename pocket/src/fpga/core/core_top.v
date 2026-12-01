@@ -666,9 +666,13 @@ wire board_rst = rst_por | ((~reset_n_48 | host_rst) & ~ss_hold_reset);
 // per-bit synchroniser is enough: a press that lands one cycle earlier on one
 // bit than another is invisible to a game polling at 60 Hz.
 //
-//   p1/p2 = {b4,b3,b2,b1,right,left,down,up} is exactly key[7:0]:
-//   up, down, left, right, A (button 1, accelerate), B (button 2, brake),
-//   X (button 3), Y (button 4). Select is coin, Start is start.
+//   p1/p2 = {b4,b3,b2,b1,right,left,down,up} is key[7:0] with A and B
+//   crossed: up, down, left, right, then B on button 1 (the brake) and A on
+//   button 2 (the accelerator), X on button 3, Y on button 4. Select is
+//   coin, Start is start. Every set accelerates on button 2 (MAME's 0x2000
+//   bit): with button 1 held the car stays on the line, with button 2 it
+//   races (gtmr2 in the harness, 1 Dec 2026; gtmr and gtmrusa in every
+//   recorded drive). 1.1.1 and earlier wired A to button 1, so A braked.
 //
 // An Analogizer's SNAC controllers (pocket_analogizer) stand in for the
 // Pocket's controls of the players analogizer.bin gives them to, as they
@@ -679,8 +683,8 @@ wire [15:0] k1, k2;
 synch_3 #(.WIDTH(16)) s_k1 (.i(key1), .o(k1), .clk(clk_core), .rise(), .fall());
 synch_3 #(.WIDTH(16)) s_k2 (.i(key2), .o(k2), .clk(clk_core), .rise(), .fall());
 
-wire [7:0] in_p1    = k1[7:0];
-wire [7:0] in_p2    = k2[7:0];
+wire [7:0] in_p1    = {k1[7:6], k1[4], k1[5], k1[3:0]};
+wire [7:0] in_p2    = {k2[7:6], k2[4], k2[5], k2[3:0]};
 wire [1:0] in_coin  = {k2[14], k1[14]};
 wire [1:0] in_start = {k2[15], k1[15]};
 

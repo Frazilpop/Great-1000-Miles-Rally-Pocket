@@ -894,13 +894,16 @@ jt6295 u_oki1
     .ss_quiet(oki_quiet[1]), .ss_phase(oki_phase[1])
 );
 
-// Each OKI is routed at 0.5 to one speaker. Summed, then doubled so a single
-// chip at full scale reaches the 16-bit rail, and saturated rather than
-// trusted (upstream's lesson: a silent wrap sounds like a broken chip).
+// Each OKI is routed at 0.5 to one speaker, as MAME has it. A voice's ADPCM
+// signal is 12 bits (+-2048) and MAME takes that as full scale, so one voice
+// at full volume is half the rail: summed and times 8, saturated rather than
+// trusted (upstream's lesson: a silent wrap sounds like a broken chip). At
+// times 2, as before, the sound was 12 dB under MAME's; at 8 it is MAME's
+// level, its peaks reaching the rail on a race as MAME's do.
 wire signed [15:0] oki_sum  = 16'(oki0_snd) + 16'(oki1_snd);
-wire signed [17:0] oki_gain = 18'(oki_sum) * 18'sd2;
-assign snd = (oki_gain >  18'sd32767) ? 16'h7fff
-           : (oki_gain < -18'sd32768) ? 16'h8000
+wire signed [18:0] oki_gain = 19'(oki_sum) * 19'sd8;
+assign snd = (oki_gain >  19'sd32767) ? 16'h7fff
+           : (oki_gain < -19'sd32768) ? 16'h8000
            :                            oki_gain[15:0];
 
 // ================================================================ p4 mux

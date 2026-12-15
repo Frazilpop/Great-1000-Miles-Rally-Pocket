@@ -146,7 +146,7 @@ module tb_shell;
     wire v_de, v_hs, v_vs, v_skip;
 
     pocket_video dut_vid (.clk(clk), .ce_pix(ce_pix), .hs(hs), .vs(vs), .hblank(hblank),
-        .vblank(vblank), .r(pr), .g(pg), .b(pb), .clk_vid(clk_vid),
+        .vblank(vblank), .r(pr), .g(pg), .b(pb), .underscan(1'b0), .ruler(1'b0), .clk_vid(clk_vid),
         .video_rgb(v_rgb), .video_de(v_de), .video_hs(v_hs), .video_vs(v_vs), .video_skip(v_skip));
 
     integer vs_count = 0, hs_count = 0, since_vs = 99, de_run = 0, de_lines = 0, bad_lines = 0;

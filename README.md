@@ -61,11 +61,12 @@ or you can use a tool like Pocket Updater.
 | Start | start |
 
 The Pocket's own menu has the usual **Display Mode** and **Controls** entries.
-Under **Core Settings** there are five options:
+Under **Core Settings** there are six options:
 
 - **Test Mode** – the arcade cabinet's operator menu
 - **Hide speed lines** – turns off the streaks the game draws at high speed. This applies to both the original GTMR, where thin speed lines are drawn on the screen, and Evolution / U.S.A. where larger 'cloud' sprites are used.
 - **Smooth top speed** – in GTMR Evolution and U.S.A. there is a top speed effect where the game moves the car three steps forward and one back on alternating frames, resulting in an intense screen shake. Apply this setting to turn off the effect – the car will instead move evenly over the same distance.
+- **Underscan (Docked)** – adds a thin black border so that when outputting on a CRT with overscan (using Analogue DAC and Dock) the score and timer are contained within screen's edges. Off by default.
 - **Reset Game**
 - **Diagnostic overlay** – probably best to ignore this
 

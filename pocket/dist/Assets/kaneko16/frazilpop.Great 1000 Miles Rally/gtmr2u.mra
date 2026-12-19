@@ -1,0 +1,36 @@
+<misterromdescription>
+	<name>Great 1000 Miles Rally 2 USA (95/07/11)</name>
+	<setname>gtmr2u</setname>
+	<year>1995</year>
+	<manufacturer>Kaneko</manufacturer>
+	<mameversion>0289</mameversion>
+	<!-- gtmr2u.rom, 0x1200000 bytes; the md5 is the finished file's -->
+	<rom index="0" zip="gtmr2.zip" md5="7861bd12f1b6f09050844c9965856d36">
+		<interleave output="16">
+			<part name="m2p0a2.u8" crc="1a008ea4" map="01"/>
+			<part name="m2p1a2.u7" crc="bbf8b43e" map="10"/>
+		</interleave>
+		<interleave output="16">
+			<part name="m2d0x0.u31" crc="2e1a06ff" map="12"/>
+		</interleave>
+		<part repeat="0xe0000">00</part>
+		<part name="m2-300-0.u89" crc="4dc42fbb"/>
+		<part name="m2-301-0.u90" crc="f4e894f2"/>
+		<interleave output="16">
+			<part name="m2b0x0.u93" crc="e023d51b" map="01"/>
+			<part name="m2b1x0.u94" crc="03c48bdb" map="10"/>
+		</interleave>
+		<part repeat="0xc0000">00</part>
+		<part name="m2-200-0.u49" crc="93aafc53"/>
+		<part name="m2-201-0.u50" crc="39b60a83"/>
+		<part name="m2-202-0.u51" crc="fd06b339" offset="0x0" length="0x100000"/>
+		<interleave output="16">
+			<part name="m2s0a1.u32" crc="98977171" map="01"/>
+			<part name="m2s1a1.u33" crc="c69a732e" map="10"/>
+		</interleave>
+		<part repeat="0x100000">00</part>
+		<part name="m2-100-0.u48" crc="5250fa45"/>
+		<part name="m2w1a1.u47" crc="15f25342"/>
+		<part repeat="0x80000">00</part>
+	</rom>
+</misterromdescription>

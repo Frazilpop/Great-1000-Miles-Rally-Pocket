@@ -1,0 +1,32 @@
+<misterromdescription>
+	<name>1000 Miglia: Great 1000 Miles Rally (Taiwan 94/07/18)</name>
+	<setname>gtmr</setname>
+	<year>1994</year>
+	<manufacturer>Kaneko</manufacturer>
+	<mameversion>0289</mameversion>
+	<!-- gtmr.rom, 0x1200000 bytes; the md5 is the finished file's -->
+	<rom index="0" zip="gtmr.zip" md5="e0b94d86255fbbe535c6fe126c2376c2">
+		<interleave output="16">
+			<part name="u2.bin" crc="031799f7" map="01"/>
+			<part name="u1.bin" crc="6238790a" map="10"/>
+		</interleave>
+		<interleave output="16">
+			<part name="mmd0x2.u124.bin" crc="3d7cb329" map="12"/>
+		</interleave>
+		<part repeat="0xe0000">00</part>
+		<part name="mm-300-406-a0.bin" crc="b15f6b7f"/>
+		<part repeat="0x300000">00</part>
+		<part name="mm-200-402-s0.bin" crc="c0ab3efc"/>
+		<part name="mm-201-403-s1.bin" crc="cf6b23dc"/>
+		<part name="mm-202-404-s2.bin" crc="8f27f5d3"/>
+		<part name="mm-203-405-s3.bin" crc="e9747c8c"/>
+		<part repeat="0x180000">00</part>
+		<interleave output="16">
+			<part name="mms0x2.u29.bin" crc="bd22b7d2" map="01"/>
+			<part name="mms1x2.u30.bin" crc="b42b426f" map="10"/>
+		</interleave>
+		<part repeat="0xc0000">00</part>
+		<part name="mm-100-401-e0.bin" crc="b9cbfbee"/>
+		<part repeat="0x100000">00</part>
+	</rom>
+</misterromdescription>

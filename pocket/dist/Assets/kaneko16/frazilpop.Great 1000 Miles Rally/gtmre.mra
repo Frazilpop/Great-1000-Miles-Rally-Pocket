@@ -1,0 +1,31 @@
+<misterromdescription>
+	<name>Great 1000 Miles Rally: Evolution Model!!! (94/09/06)</name>
+	<setname>gtmre</setname>
+	<year>1994</year>
+	<manufacturer>Kaneko</manufacturer>
+	<mameversion>0289</mameversion>
+	<!-- gtmre.rom, 0x1200000 bytes; the md5 is the finished file's -->
+	<rom index="0" zip="gtmr.zip" md5="3b8b6d359955f5cba2266fdb5b929185">
+		<interleave output="16">
+			<part name="gmmu2.bin" crc="36dc4aa9" map="01"/>
+			<part name="gmmu1.bin" crc="8653c144" map="10"/>
+		</interleave>
+		<interleave output="16">
+			<part name="gtmrusa.u12" crc="2e1a06ff" map="12"/>
+		</interleave>
+		<part repeat="0xe0000">00</part>
+		<part name="gmmu52.bin" crc="b15f6b7f"/>
+		<part repeat="0x300000">00</part>
+		<part name="gmmu27.bin" crc="c0ab3efc"/>
+		<part name="gmmu28.bin" crc="cf6b23dc"/>
+		<part name="gmmu29.bin" crc="8f27f5d3"/>
+		<part name="gmmu30.bin" crc="e9747c8c"/>
+		<interleave output="16">
+			<part name="gmmu64.bin" crc="57d77b33" offset="0x40000" length="0xc0000" map="01"/>
+			<part name="gmmu65.bin" crc="05b8bdca" offset="0x40000" length="0xc0000" map="10"/>
+		</interleave>
+		<part repeat="0x100000">00</part>
+		<part name="gmmu23.bin" crc="b9cbfbee"/>
+		<part name="gmmu24.bin" crc="380cdc7c"/>
+	</rom>
+</misterromdescription>
